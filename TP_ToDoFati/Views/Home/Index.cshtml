@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 3rem;
+        box-shadow: var(--shadow);
+    }
+
+    .theme-dark .hero-section {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    }
+
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .hero-section p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .feature-card {
+        background-color: var(--card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        margin-bottom: 2rem;
+        border: 1px solid var(--border-color);
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+    .theme-dark .feature-card i {
+        color: #64b5f6;
+    }
+
+    .feature-card h3 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+        color: var(--text-secondary);
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: white;
+        color: #667eea;
+        padding: 1rem 3rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: #667eea;
+        }
+</style>
+
+<div class="hero-section">
+    <h1><i class="fas fa-tasks"></i> Bienvenue sur TodoApp</h1>
+    <p>Gérez vos tâches efficacement et simplement</p>
+    <a asp-controller="Todos" asp-action="Index" class="cta-button">
+        <i class="fas fa-rocket"></i> Voir mes tâches
+    </a>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-list-check"></i>
+                <h3>Organisation</h3>
+                <p>Organisez toutes vos tâches au même endroit</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-calendar-days"></i>
+                <h3>Planification</h3>
+                <p>Définissez des dates limites pour chaque tâche</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Suivi</h3>
+                <p>Suivez l'avancement de vos projets</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-moon"></i>
+                <h3>Mode Sombre</h3>
+                <p>Interface confortable pour vos yeux</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Responsive</h3>
+                <p>Accédez depuis n'importe quel appareil</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Rapide</h3>
+                <p>Interface rapide et intuitive</p>
+            </div>
+        </div>
+    </div>
+</div>

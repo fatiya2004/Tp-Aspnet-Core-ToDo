@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Politique de confidentialité";
+}
+
+<style>
+    .privacy-container {
+        background-color: var(--card-bg);
+        border-radius: 15px;
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        max-width: 900px;
+        margin: 0 auto;
+        border: 1px solid var(--border-color);
+    }
+
+        .privacy-container h1 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .privacy-container h2 {
+            color: var(--text-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .privacy-container p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+</style>
+
+<div class="privacy-container">
+    <h1><i class="fas fa-shield-alt"></i> Politique de confidentialité</h1>
+
+    <h2>1. Collecte des données</h2>
+    <p>
+        TodoApp collecte uniquement les informations nécessaires pour le fonctionnement de l'application.
+        Les données sont stockées localement dans votre session et ne sont pas transmises à des tiers.
+    </p>
+
+    <h2>2. Utilisation des données</h2>
+    <p>
+        Vos tâches et informations personnelles sont utilisées uniquement pour vous fournir les services
+        de gestion de tâches. Aucune donnée n'est vendue ou partagée avec des tiers.
+    </p>
+
+    <h2>3. Sécurité</h2>
+    <p>
+        Nous mettons en œuvre des mesures de sécurité appropriées pour protéger vos données contre
+        tout accès non autorisé, modification ou divulgation.
+    </p>
+
+    <h2>4. Cookies</h2>
+    <p>
+        L'application utilise des cookies pour mémoriser vos préférences (comme le thème choisi)
+        et maintenir votre session. Ces cookies sont essentiels au fonctionnement de l'application.
+    </p>
+
+    <h2>5. Vos droits</h2>
+    <p>
+        Vous pouvez à tout moment supprimer vos données en vous déconnectant et en vidant votre session.
+    </p>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+        </a>
+    </div>
+</div>

@@ -1,0 +1,166 @@
+﻿@using TP_ToDoFati.Enums
+@model TP_ToDoFati.ViewModels.TodoAddVm
+@{
+    ViewData["Title"] = "Ajouter une tâche";
+}
+
+<style>
+    .form-card {
+        background-color: var(--card-bg);
+        border-radius: 15px;
+        padding: 2.5rem;
+        box-shadow: var(--shadow);
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--text-primary);
+    }
+
+        .form-header i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid var(--border-color);
+        padding: 0.75rem;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        transition: var(--transition);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background-color: var(--bg-primary);
+        }
+
+    .radio-group {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .radio-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-item label {
+            cursor: pointer;
+            margin-bottom: 0;
+            color: var(--text-primary);
+        }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+        color: white;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-back {
+        border-radius: 50px;
+        padding: 0.75rem 2rem;
+    }
+</style>
+
+<div class="form-card">
+    <div class="form-header">
+        <i class="fas fa-plus-circle"></i>
+        <h2>Ajouter une nouvelle tâche</h2>
+        <p class="text-muted">Remplissez les informations ci-dessous</p>
+    </div>
+
+    <form asp-action="Add" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-4">
+            <label asp-for="Libelle" class="form-label">
+                <i class="fas fa-heading"></i> Titre de la tâche
+            </label>
+            <input asp-for="Libelle" class="form-control" placeholder="Ex: Terminer le rapport" />
+            <span asp-validation-for="Libelle" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label">
+                <i class="fas fa-align-left"></i> Description
+            </label>
+            <textarea asp-for="Description" class="form-control" rows="4"
+                      placeholder="Décrivez votre tâche en détail..."></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="DateLimite" class="form-label">
+                <i class="fas fa-calendar-alt"></i> Date limite
+            </label>
+            <input asp-for="DateLimite" type="date" class="form-control" />
+            <span asp-validation-for="DateLimite" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">
+                <i class="fas fa-flag"></i> Statut
+            </label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" asp-for="Statut" value="TODO" id="statusTodo" checked />
+                    <label for="statusTodo">📋 À FAIRE</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" asp-for="Statut" value="DOING" id="statusDoing" />
+                    <label for="statusDoing">⚡ EN COURS</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" asp-for="Statut" value="DONE" id="statusDone" />
+                    <label for="statusDone">✅ TERMINÉ</label>
+                </div>
+            </div>
+            <span asp-validation-for="Statut" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" class="btn btn-secondary btn-back">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+            <button type="submit" class="btn btn-submit">
+                <i class="fas fa-save"></i> Enregistrer
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
